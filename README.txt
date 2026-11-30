@@ -1,3 +1,2 @@
-NCAA 06 Roster Studio v0.2.6 PREVIEW
-Unzip and open index.html in your browser. Keep engine.js beside it.
-23 appearance/equipment fields enabled; sample values match the PS2-tested save. Other choices are mapped from source and menu order, not individually console tested. SkinTone, Face, BodySize and Muscles are reserved blank CSV columns and disabled until encoding is verified. Unknown raw equipment values are preserved when left blank. When changing helmet family, choose a compatible facemask. Overall is read-only and ignored on CSV import; no automatic recalculation. Team, position and depth charts are locked. Back up original saves. Dynasty export disabled. MAX export tested programmatically; this browser version still needs physical PS2 testing.
+NCAA 06 Roster Studio v0.2.7 UI PREVIEW
+Upload index.html and engine.js to the GitHub Pages repository root. The engine is byte-identical to v0.2.6. UI changes only; four appearance fields remain disabled. MAX export was console-tested in v0.2.6; retest this interface before replacing the stable release. PSU/raw export experimental; dynasty export disabled. Overall read-only. See in-app help.
