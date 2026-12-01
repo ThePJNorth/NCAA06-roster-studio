@@ -2,7 +2,7 @@
 const M=typeof module==='object'?require('./engine.js'):root.MAX;
 const csv=(headers,rows)=>[headers,...rows].map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
 function build(bytes,text,players){
- const rows=M.parseCSV(text),h=rows.shift(); if(!h||new Set(h).size!==h.length||!['Team','Position','FirstName','LastName','Overall'].every(k=>h.includes(k)))throw Error('Required columns: Team, Position, FirstName, LastName, Overall');
+ const rows=M.parseCSV(text),h=M.csvHeader(rows); if(!h||new Set(h).size!==h.length||!['Team','Position','FirstName','LastName','Overall'].every(k=>h.includes(k)))throw Error('Required columns: Team, Position, FirstName, LastName, Overall');
  const key=(t,p)=>JSON.stringify([t.trim().toLowerCase(),p.trim().toUpperCase()]); const groups=new Map(),slots=new Map(),cut=[],missing=[],assign=[],out=[];
  const parsed=M.readDB(bytes),fields=parsed.tables.find(t=>t.name==='PLAY').fields; if(parsed.tables.some(t=>t.name==='TEAM'))throw Error('Historical builder supports standalone rosters only');
  const limits=['PF','PL'].map(s=>fields.filter(f=>new RegExp('^'+s+'[0-9]{2}$').test(f.name)).length);
