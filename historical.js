@@ -15,7 +15,7 @@ function build(bytes,text,players){
  out.push(M.retroHeaders.map(f=>v[f]??''));assign.push([p.id,p.teamName,p.posName,p.first+' '+p.last,p.POVR,o.FirstName+' '+o.LastName,o.Overall,v.FirstName+' '+v.LastName,o.sourceRow]);}}
  const used=new Set(assign.map(r=>r[0]));for(const p of players)if(!used.has(p.id))missing.push([p.id,p.teamName,p.posName,p.first,p.last,p.POVR]);
  const importCSV=csv(M.retroHeaders,out),result=M.importRetro(bytes,importCSV,players);
- return {result,assigned:assign.length,cut:cut.length,missing:missing.length,importCSV,assignments:csv(['PlayerID','Team','Position','OriginalPlayer','OriginalOverall','HistoricalPlayer','HistoricalOverall','ImportedPlayer','SourceRow'],assign),cuts:csv(['SourceRow','Team','Position','FirstName','LastName','Overall','Reason'],cut),missingCSV:csv(['PlayerID','Team','Position','FirstName','LastName','Overall'],missing)};
+ return {result,assignedIDs:[...used],assigned:assign.length,cut:cut.length,missing:missing.length,importCSV,assignments:csv(['PlayerID','Team','Position','OriginalPlayer','OriginalOverall','HistoricalPlayer','HistoricalOverall','ImportedPlayer','SourceRow'],assign),cuts:csv(['SourceRow','Team','Position','FirstName','LastName','Overall','Reason'],cut),missingCSV:csv(['PlayerID','Team','Position','FirstName','LastName','Overall'],missing)};
 }
 if(typeof module==='object')module.exports=build;else root.buildHistorical=build;
 })(globalThis);
