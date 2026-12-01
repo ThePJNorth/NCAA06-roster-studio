@@ -1,3 +1,5 @@
+v0.5.0 UI preview: default descending OVR, sortable player columns, read-only TEAM.TMPR prestige (N/A for roster saves without TEAM), simplified historical import instructions. Recruiting not included yet.
+
 NCAA 06 Roster Studio v0.2.7 UI PREVIEW
 Upload index.html and engine.js to the GitHub Pages repository root. The engine is byte-identical to v0.2.6. UI changes only; four appearance fields remain disabled. MAX export was console-tested in v0.2.6; retest this interface before replacing the stable release. PSU/raw export experimental; dynasty export disabled. Overall read-only. See in-app help.
 
@@ -20,3 +22,8 @@ v0.4.2 release candidate: Auto-Recalculate Overall is enabled by default. Indivi
  v0.4.3 preview: Historical Roster Builder now accepts dynasty MAX saves. Existing player IDs, appearance, equipment, depth charts and non-player tables are preserved. Historical replacements inherit statistics and awards associated with their slots; recommend fresh preseason dynasty. Full 1995 import tested programmatically on original roster and dynasty; browser and physical console tests pending. Upload all seven application files together after approval.
 
  v0.4.4 redshirt preview: 0 = No RS, 2 = RS. Blank CSV values preserve status; unknown existing values are preserved unless explicitly changed to 0 or 2. Historical imports accept RedshirtRaw. Rating calibration remains a separate CSV; dynasty rating modifiers are not changed.
+
+In-season recruiting discovery preview: read-only MRCT records, raw IDs and CSV export. No recruiting edits or imports yet.
+
+v0.5.1 Offseason preview
+Open the Week3os PSU, click Recruiting, select a recruit, apply changes, then Export PS2 PSU Save. Recruiting CSV supports ID-based updates; blank fields preserve values and Overall is ignored. Stars and rank are manual, not automatically reranked. Position and recruiting progress are protected. City choices come from the supplied XDBE RCHT/RCST resources; selecting a city synchronizes STID. Equipment and potential are protected. Existing in-season browsing remains available for saves without active RCPT. MAX offseason export is experimental and not tested here. Existing coaching and team-leader panels still require MAX. Keep backups. Local Node tests: 2570 recruits, no-op CSV, single recruit edit and PSU roundtrip, unchanged bytes outside target record and RCPT checksum. Browser and emulator acceptance testing pending.
