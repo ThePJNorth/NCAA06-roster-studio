@@ -4,10 +4,10 @@ const csv=(headers,rows)=>[headers,...rows].map(r=>r.map(v=>'"'+String(v??'').re
 function build(bytes,text,players){
  const rows=M.parseCSV(text),h=M.csvHeader(rows); if(!h||new Set(h).size!==h.length||!['Team','Position','FirstName','LastName','Overall'].every(k=>h.includes(k)))throw Error('Required columns: Team, Position, FirstName, LastName, Overall');
  const key=(t,p)=>JSON.stringify([t.trim().toLowerCase(),p.trim().toUpperCase()]); const groups=new Map(),slots=new Map(),cut=[],missing=[],assign=[],out=[];
- const parsed=M.readDB(bytes),fields=parsed.tables.find(t=>t.name==='PLAY').fields; if(parsed.tables.some(t=>t.name==='TEAM'))throw Error('Historical builder supports standalone rosters only');
+ const parsed=M.readDB(bytes),fields=parsed.tables.find(t=>t.name==='PLAY').fields;
  const limits=['PF','PL'].map(s=>fields.filter(f=>new RegExp('^'+s+'[0-9]{2}$').test(f.name)).length);
  const clean=(v,n)=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z.\-'@±]/g,'').trim().slice(0,n).trim();
- const ratingFields=M.retroHeaders.slice(11,29); const allowed=['FirstName','LastName','JerseyNumber','Class','HeightInches','WeightLbs',...ratingFields];
+ const ratingFields=M.retroHeaders.slice(11,29); const allowed=['FirstName','LastName','JerseyNumber','Class','HeightInches','WeightLbs','RedshirtRaw',...ratingFields];
  for(const p of players){let k=key(p.teamName,String(p.posName));if(!slots.has(k))slots.set(k,[]);slots.get(k).push(p);}
  for(const [i,r] of rows.entries()){if(r.length!==h.length)throw Error('Wrong column count at row '+(i+2));let o=Object.fromEntries(h.map((k,j)=>[k,r[j].trim()]));if(!o.Team||!o.Position||!o.FirstName||!o.LastName||!/^\d+$/.test(o.Overall)||+o.Overall>99)throw Error('Invalid required value at row '+(i+2));o.sourceRow=i+2;let k=key(o.Team,o.Position);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o);}
  const cutRow=(o,reason)=>[o.sourceRow,o.Team,o.Position,o.FirstName,o.LastName,o.Overall,reason];
