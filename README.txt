@@ -47,3 +47,5 @@ v0.5.3 Dynasty Recruiting Test: In Recruiting, regular-season saves offer a 68 O
 v0.5.4 Save Conversion Test: Open MAX or PSU and use the additional Convert export button to download the opposite format, including applied edits. All archive files and database bytes are verified after conversion. PSU directory timestamps are synthesized when converting from MAX. MAX title is derived from icon.sys. Raw database conversion is not supported. Tested on four existing saves with byte-identical file round trips; Action Replay MAX and MyMC++ import of newly converted archives still require user testing. Keep backups.
 
 0.5.4.1: Enable coaching editor on writable MAX and PSU dynasty saves with COCH and TEAM tables. Standalone rosters and raw saves remain excluded.
+
+0.5.4.2: Coaching name imports normalize unsupported characters and shorten names to the database field limits, with preview warnings.
