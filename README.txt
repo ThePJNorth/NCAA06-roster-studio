@@ -49,3 +49,6 @@ v0.5.4 Save Conversion Test: Open MAX or PSU and use the additional Convert expo
 0.5.4.1: Enable coaching editor on writable MAX and PSU dynasty saves with COCH and TEAM tables. Standalone rosters and raw saves remain excluded.
 
 0.5.4.2: Coaching name imports normalize unsupported characters and shorten names to the database field limits, with preview warnings.
+
+
+v0.5.5 Coach Appearance Test: six appearance settings in the dynasty coaching editor and CSV. Unknown/blank values preserve existing settings. COFS is untouched. Console verification pending.
