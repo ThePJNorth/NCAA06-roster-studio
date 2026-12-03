@@ -1,0 +1,76 @@
+[
+  {
+    "id": "ncaa06-1995",
+    "game": "NCAA Football 06",
+    "gameId": "SLUS-21214",
+    "region": "NTSC-U",
+    "platform": "PS2",
+    "season": "1995",
+    "saveType": "Roster",
+    "creator": "PJ North",
+    "description": "Historical 1995 college football roster with period-specific player ratings, appearances and equipment. Uses NCAA 06 team slots; some roster slots are low-rated fillers.",
+    "editor": "ncaa06",
+    "versions": [
+      {
+        "version": "1.0",
+        "uploaded": null,
+        "files": [
+          {
+            "format": "MAX",
+            "path": "saves/NCAA06_1995_Roster_PJNorth_v1.0.max",
+            "filename": "NCAA06_1995_Roster_PJNorth_v1.0.max",
+            "bytes": 351482
+          },
+          {
+            "format": "PSU",
+            "path": "saves/NCAA06_1995_Roster_PJNorth_v1.0.psu",
+            "filename": "NCAA06_1995_Roster_PJNorth_v1.0.psu",
+            "bytes": 517120
+          }
+        ]
+      }
+    ],
+    "source": null,
+    "compatibility": {
+      "PCSX2": "Not independently game-tested for this release",
+      "Physical PS2": "Not verified for these exact files"
+    }
+  },
+  {
+    "id": "ncaa06-2005",
+    "game": "NCAA Football 06",
+    "gameId": "SLUS-21214",
+    "region": "NTSC-U",
+    "platform": "PS2",
+    "season": "2005",
+    "saveType": "Base Roster",
+    "creator": "Original game roster",
+    "description": "Original 2005 season roster with 7,685 named players. Starting point for custom rosters. PSU tested in PCSX2.",
+    "editor": "ncaa06",
+    "versions": [
+      {
+        "version": "1.0",
+        "uploaded": null,
+        "files": [
+          {
+            "format": "MAX",
+            "path": "saves/ncaa06-2005.max",
+            "filename": "NCAA06_2005_BaseRoster_OriginalGame_v1.0.max",
+            "bytes": 356047
+          },
+          {
+            "format": "PSU",
+            "path": "saves/ncaa06-2005.psu",
+            "filename": "NCAA06_2005_BaseRoster_OriginalGame_v1.0.psu",
+            "bytes": 517120
+          }
+        ]
+      }
+    ],
+    "source": null,
+    "compatibility": {
+      "PCSX2": "Confirmed for base PSU",
+      "Physical PS2": "Not verified for these exact files"
+    }
+  }
+]
